@@ -149,7 +149,7 @@ const PensievePage = ({ posts }) => {
         <h1 className="big-heading">Pensieve</h1>
         <p className="subtitle">
           <a href="https://www.wizardingworld.com/writing-by-jk-rowling/pensieve">
-            a collection of memories
+            Sample posts from v4
           </a>
         </p>
       </header>

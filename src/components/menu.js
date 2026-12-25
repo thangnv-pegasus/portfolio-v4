@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
-import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
 import { useOnClickOutside } from '@hooks';
 
@@ -154,7 +153,7 @@ const StyledSidebar = styled.aside`
   }
 `;
 
-const Menu = ({ ref }) => {
+const Menu = ({ ref, navLinks, resumeLabel }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -273,7 +272,7 @@ const Menu = ({ ref }) => {
             )}
 
             <a href="/resume.pdf" className="resume-link">
-              Resume
+              {resumeLabel}
             </a>
           </nav>
         </StyledSidebar>

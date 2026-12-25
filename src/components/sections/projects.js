@@ -237,7 +237,7 @@ const Projects = ({ projects }) => {
 
   return (
     <StyledProjectsSection>
-      <h2 ref={revealTitle}>Other Noteworthy Projects</h2>
+      <h2 ref={revealTitle}>Other Projects (Sample)</h2>
 
       <Link className="inline-link archive-link" href="/archive" ref={revealArchiveLink}>
         view the archive

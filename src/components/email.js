@@ -1,7 +1,10 @@
 import React from 'react';
 import styled from 'styled-components';
-import { email } from '@config';
+import { profile } from '@config';
+
 import { Side } from '@components';
+
+const { email } = profile;
 
 const StyledLinkWrapper = styled.div`
   display: flex;

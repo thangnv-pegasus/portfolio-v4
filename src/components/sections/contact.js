@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import styled from 'styled-components';
-import { revealOptions, email } from '@config';
+import { revealOptions, profile } from '@config';
 import useScrollReveal from '@utils/useScrollReveal';
 
 const StyledContactSection = styled.section`
@@ -34,6 +34,10 @@ const StyledContactSection = styled.section`
     font-size: clamp(40px, 5vw, 60px);
   }
 
+  .phone-link {
+    ${({ theme }) => theme.mixins.inlineLink};
+  }
+
   .email-link {
     ${({ theme }) => theme.mixins.bigButton};
     margin-top: 50px;
@@ -54,12 +58,15 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        Although I’m not currently looking for any new opportunities, my inbox is always open.
-        Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+        You can reach me by email or by phone at{' '}
+        <a className="phone-link" href={profile.phoneHref}>
+          {profile.phone}
+        </a>
+        .
       </p>
 
-      <a className="email-link" href={`mailto:${email}`}>
-        Say Hello
+      <a className="email-link" href={`mailto:${profile.email}`}>
+        Email me
       </a>
     </StyledContactSection>
   );

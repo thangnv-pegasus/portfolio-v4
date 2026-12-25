@@ -12,7 +12,7 @@ const StyledContent = styled.div`
   min-height: 100vh;
 `;
 
-function PageShell({ children, isHome }) {
+function PageShell({ children, isHome, navLinks, resumeLabel }) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [introFinished, setIntroFinished] = useState(false);
   const isLoading = isHome && !prefersReducedMotion && !introFinished;
@@ -57,7 +57,7 @@ function PageShell({ children, isHome }) {
         <a className="skip-to-content" href="#content">
           Skip to Content
         </a>
-        <Nav isHome={isHome} />
+        <Nav isHome={isHome} navLinks={navLinks} resumeLabel={resumeLabel} />
         <Social isHome={isHome} />
         <Email isHome={isHome} />
         <div id="content" tabIndex={-1}>
@@ -69,10 +69,10 @@ function PageShell({ children, isHome }) {
   );
 }
 
-export default function Layout({ children }) {
+export default function Layout({ children, navLinks, resumeLabel }) {
   const pathname = usePathname();
   return (
-    <PageShell key={pathname} isHome={pathname === '/'}>
+    <PageShell key={pathname} isHome={pathname === '/'} navLinks={navLinks} resumeLabel={resumeLabel}>
       {children}
     </PageShell>
   );

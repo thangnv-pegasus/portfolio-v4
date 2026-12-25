@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { TransitionGroup } from 'react-transition-group';
 import CSSTransition from '@/components/css-transition';
 import styled, { css } from 'styled-components';
-import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
 import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
@@ -91,7 +90,7 @@ const StyledNav = styled.nav`
           @media (prefers-reduced-motion: no-preference) {
             transition: var(--transition);
           }
-          polygon {
+          .logo-outline {
             fill: var(--navy);
           }
         }
@@ -150,10 +149,13 @@ const StyledLinks = styled.div`
   }
 `;
 
-const Nav = ({ isHome }) => {
+const Nav = ({ isHome, navLinks, resumeLabel }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isMounted, setIsMounted] = useState(!isHome);
-  const scrollDirection = useScrollDirection({ initialDirection: 'down', off: prefersReducedMotion });
+  const scrollDirection = useScrollDirection({
+    initialDirection: 'down',
+    off: prefersReducedMotion,
+  });
   const [scrolledToTop, setScrolledToTop] = useState(true);
 
   const handleScroll = () => {
@@ -207,7 +209,7 @@ const Nav = ({ isHome }) => {
 
   const ResumeLink = (
     <a className="resume-button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-      Resume
+      {resumeLabel}
     </a>
   );
 
@@ -230,7 +232,7 @@ const Nav = ({ isHome }) => {
               <div>{ResumeLink}</div>
             </StyledLinks>
 
-            <Menu />
+            <Menu navLinks={navLinks} resumeLabel={resumeLabel} />
           </>
         ) : (
           <>
@@ -271,7 +273,7 @@ const Nav = ({ isHome }) => {
             <TransitionGroup component={null}>
               {isMounted && (
                 <CSSTransition classNames={fadeClass} timeout={timeout}>
-                  <Menu />
+                  <Menu navLinks={navLinks} resumeLabel={resumeLabel} />
                 </CSSTransition>
               )}
             </TransitionGroup>

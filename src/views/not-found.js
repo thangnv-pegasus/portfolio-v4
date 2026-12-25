@@ -44,7 +44,7 @@ const NotFoundPage = () => {
     <StyledMainContainer className="fillHeight">
       <StyledTitle>404</StyledTitle>
       <StyledSubtitle>Page Not Found</StyledSubtitle>
-      <StyledHomeButton href="/">Go Home</StyledHomeButton>
+      <StyledHomeButton href="/">Back to home</StyledHomeButton>
     </StyledMainContainer>
   );
 

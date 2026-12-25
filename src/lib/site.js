@@ -1,20 +1,20 @@
-export const siteUrl = new URL(process.env.SITE_URL || 'https://brittanychiang.com').origin;
-export const siteTitle = 'Brittany Chiang';
-export const siteDescription =
-  'Brittany Chiang is a software engineer who specializes in building (and occasionally designing) exceptional digital experiences.';
+import { profile } from '@config';
+
+export const siteUrl = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : undefined;
+export const siteTitle = profile.name + ' | ' + profile.role;
+export const siteDescription = profile.description;
 
 export function pageMetadata(path, title = siteTitle, description = siteDescription) {
   return {
     title,
     description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: 'website', images: ['/og.png'] },
-    twitter: {
-      card: 'summary_large_image',
-      creator: '@bchiang7',
+    alternates: siteUrl ? { canonical: path } : undefined,
+    openGraph: {
       title,
       description,
-      images: ['/og.png'],
+      url: siteUrl ? path : undefined,
+      type: 'website',
+      locale: 'en_US',
     },
   };
 }

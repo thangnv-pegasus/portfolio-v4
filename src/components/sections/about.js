@@ -21,7 +21,7 @@ const StyledAboutSection = styled.section`
 const StyledText = styled.div`
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
+    grid-template-columns: repeat(2, minmax(0, 200px));
     grid-gap: 0 10px;
     padding: 0;
     margin: 20px 0 0 0;
@@ -79,6 +79,8 @@ const StyledPic = styled.div`
     }
 
     .img {
+      display: block;
+      height: auto;
       position: relative;
       border-radius: var(--border-radius);
       mix-blend-mode: multiply;
@@ -120,7 +122,16 @@ const About = () => {
     reveal(revealContainer.current, revealOptions());
   });
 
-  const skills = ['JavaScript (ES6+)', 'TypeScript', 'React', 'Eleventy', 'Node.js', 'WordPress'];
+  const skills = [
+    'JavaScript',
+    'TypeScript',
+    'React / Next.js',
+    'Vue.js',
+    'Node.js',
+    'PHP / Laravel',
+    'MySQL / PostgreSQL',
+    'Docker',
+  ];
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
@@ -130,43 +141,32 @@ const About = () => {
         <StyledText>
           <div>
             <p>
-              Hello! My name is Brittany and I enjoy creating things that live on the internet. My
-              interest in web development started back in 2012 when I decided to try editing custom
-              Tumblr themes — turns out hacking together a custom reblog button taught me a lot
-              about HTML &amp; CSS!
+              I’m a full-stack developer with over two years of experience building enterprise web
+              applications. I specialize in React, Next.js, and TypeScript and also build back-end
+              features with Node.js, Laravel, and SQL.
             </p>
-
             <p>
-              Fast-forward to today, and I’ve had the privilege of working at{' '}
-              <a href="https://us.mullenlowe.com/">an advertising agency</a>,{' '}
-              <a href="https://starry.com/">a start-up</a>,{' '}
-              <a href="https://www.apple.com/">a huge corporation</a>, and{' '}
-              <a href="https://scout.camd.northeastern.edu/">a student-led design studio</a>. My
-              main focus these days is building accessible, inclusive products and digital
-              experiences at <a href="https://upstatement.com/">Upstatement</a> for a variety of
-              clients.
+              I’m interested in how systems integrate, how data moves securely between them, and how
+              reusable components help teams build consistently. I aim to become a solution architect
+              and design secure, scalable systems that meet business needs.
             </p>
-
             <p>
-              I also recently{' '}
-              <a href="https://www.newline.co/courses/build-a-spotify-connected-app">
-                launched a course
-              </a>{' '}
-              that covers everything you need to build a web app with the Spotify API using Node
-              &amp; React.
+              I studied Information Technology at Ha Noi National University of Education from
+              October 2020 to April 2026 and earned a GPA of 3.04/4.0.
             </p>
-
-            <p>Here are a few technologies I’ve been working with recently:</p>
+            <p>Some technologies I’ve worked with:</p>
           </div>
 
           <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
+            {skills.map(skill => (
+              <li key={skill}>{skill}</li>
+            ))}
           </ul>
         </StyledText>
 
         <StyledPic>
           <div className="wrapper">
-            <Image src={portrait} alt="Headshot" className="img" placeholder="blur" />
+            <Image src={portrait} alt="Sample portrait" className="img" placeholder="blur" />
           </div>
         </StyledPic>
       </div>

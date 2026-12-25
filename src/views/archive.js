@@ -141,7 +141,7 @@ const ArchivePage = ({ projects }) => {
     <main>
       <header ref={revealTitle}>
         <h1 className="big-heading">Archive</h1>
-        <p className="subtitle">A big list of things I’ve worked on</p>
+        <p className="subtitle">Sample projects from v4</p>
       </header>
 
       <StyledTableContainer ref={revealTable}>

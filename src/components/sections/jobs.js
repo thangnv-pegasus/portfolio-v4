@@ -148,10 +148,11 @@ const StyledTabPanel = styled.div`
     font-size: var(--fz-xxl);
     font-weight: 500;
     line-height: 1.3;
+  }
 
-    .company {
-      color: var(--green);
-    }
+  .company {
+    margin: 0 0 8px;
+    color: var(--green);
   }
 
   .range {
@@ -213,16 +214,16 @@ const Jobs = ({ jobs }) => {
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
-      <h2 className="numbered-heading">Where I’ve Worked</h2>
+      <h2 className="numbered-heading">Work Experience</h2>
 
       <div className="inner">
-        <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
+        <StyledTabList role="tablist" aria-label="Employers" onKeyDown={e => onKeyDown(e)}>
           {jobs &&
             jobs.map((node, i) => {
-              const { company } = node.frontmatter;
+              const { company, tab = company } = node.frontmatter;
               return (
                 <StyledTabButton
-                  key={i}
+                  key={node.frontmatter.company}
                   $isActive={activeTabId === i}
                   onClick={() => setActiveTabId(i)}
                   ref={el => {
@@ -233,7 +234,7 @@ const Jobs = ({ jobs }) => {
                   tabIndex={activeTabId === i ? '0' : '-1'}
                   aria-selected={activeTabId === i ? true : false}
                   aria-controls={`panel-${i}`}>
-                  <span>{company}</span>
+                  <span>{tab}</span>
                 </StyledTabButton>
               );
             })}
@@ -244,7 +245,7 @@ const Jobs = ({ jobs }) => {
           {jobs &&
             jobs.map((node, i) => {
               const { frontmatter, html } = node;
-              const { title, url, company, range } = frontmatter;
+              const { title, company, range } = frontmatter;
 
               return (
                 <CSSTransition key={i} in={activeTabId === i} timeout={250} classNames="fade">
@@ -255,15 +256,8 @@ const Jobs = ({ jobs }) => {
                     aria-labelledby={`tab-${i}`}
                     aria-hidden={activeTabId !== i}
                     hidden={activeTabId !== i}>
-                    <h3>
-                      <span>{title}</span>
-                      <span className="company">
-                        &nbsp;@&nbsp;
-                        <a href={url} className="inline-link">
-                          {company}
-                        </a>
-                      </span>
-                    </h3>
+                    <h3>{title}</h3>
+                    <p className="company">{company}</p>
 
                     <p className="range">{range}</p>
 
