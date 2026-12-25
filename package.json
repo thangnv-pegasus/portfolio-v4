@@ -1,0 +1,30 @@
+{
+  "name": "v4-nextjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Next.js port of Brittany Chiang's v4 portfolio",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out",
+    "postbuild": "node scripts/export-worker.mjs"
+  },
+  "dependencies": {
+    "animejs": "^3.2.2",
+    "gray-matter": "^4.0.3",
+    "image-size": "^2.0.2",
+    "lodash.kebabcase": "^4.1.1",
+    "markdown-it": "^14.1.0",
+    "next": "^16.0.0",
+    "prismjs": "^1.30.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-transition-group": "^4.4.5",
+    "serve": "^14.2.5",
+    "styled-components": "^6.3.0"
+  }
+}
